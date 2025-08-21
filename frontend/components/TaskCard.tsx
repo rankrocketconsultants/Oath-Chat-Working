@@ -28,14 +28,36 @@ export default function TaskCard({ title, subtitle, timeLabel, completed, onTogg
       ]}
     >
       <View style={{ flexDirection:'row', alignItems:'center' }}>
-        <Ionicons name={completed ? 'checkmark-circle':'ellipse-outline'} size={22} color={completed?colors.accent:colors.textTertiary} style={{ marginRight:10 }} />
+        <Ionicons
+          name={completed ? 'checkmark-circle' : 'ellipse-outline'}
+          size={22}
+          color={completed ? colors.accent : colors.textTertiary}
+          style={{ marginRight:10 }}
+        />
         <View style={{ flex:1 }}>
-          <Text style={[styles.title,{ color: colors.textPrimary, fontSize: type.h2 }, completed && styles.strike]} numberOfLines={2}>{title}</Text>
-          {!!subtitle && <Text style={[styles.sub,{ color: colors.textTertiary }]} numberOfLines={1}>{subtitle}</Text>}
+          <Text style={[styles.title,{ color: colors.textPrimary, fontSize: type.h2 }, completed && styles.strike]} numberOfLines={2}>
+            {title}
+          </Text>
+          {!!subtitle && (
+            <Text style={[styles.sub,{ color: colors.textTertiary }]} numberOfLines={1}>
+              {subtitle}
+            </Text>
+          )}
         </View>
-        {!!timeLabel && <View style={[styles.pill,{ backgroundColor: colors.pillBg }]}><Text style={[styles.pillText,{ color: colors.accent }]}>{timeLabel}</Text></View>}
+        {!!timeLabel && (
+          <View style={[styles.pill,{ backgroundColor: colors.pillBg }]}>
+            <Text style={[styles.pillText,{ color: colors.accent }]}>{timeLabel}</Text>
+          </View>
+        )}
       </View>
     </Pressable>
   );
 }
-const styles = StyleSheet.create({ card:{ padding:16, borderWidth:1 }, title:{ fontWeight:'600', lineHeight:26 }, sub:{ marginTop:4, fontSize:14 }, strike:{ textDecorationLine:'line-through' }, pill:{ paddingHorizontal:12, paddingVertical:6, borderRadius:999, marginLeft:10 }, pillText:{ fontWeight:'700', fontSize:12 } });
+const styles = StyleSheet.create({
+  card:{ padding:16, borderWidth:1 },
+  title:{ fontWeight:'600', lineHeight:26 },
+  sub:{ marginTop:4, fontSize:14 },
+  strike:{ textDecorationLine:'line-through' },
+  pill:{ paddingHorizontal:12, paddingVertical:6, borderRadius:999, marginLeft:10 },
+  pillText:{ fontWeight:'700', fontSize:12 }
+});

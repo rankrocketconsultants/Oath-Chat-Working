@@ -10,12 +10,7 @@ export default function Segmented({ options, value, onChange }: Props) {
     <View
       style={[
         styles.row,
-        {
-          backgroundColor: colors.glass,
-          borderRadius: layout.radius.xl,
-          borderWidth: 1,
-          borderColor: colors.hairline
-        }
+        { backgroundColor: colors.glass, borderRadius: layout.radius.xl, borderWidth: 1, borderColor: colors.hairline }
       ]}
     >
       {options.map((opt, i) => {

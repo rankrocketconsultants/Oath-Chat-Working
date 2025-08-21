@@ -35,7 +35,10 @@ export default function SideMenu({ visible, onClose, onNavigate }: Props) {
 
   return (
     <View style={StyleSheet.absoluteFill}>
-      <Animated.View style={[styles.backdrop, { backgroundColor: colors.backdrop, opacity: fade }]}>
+      <Animated.View
+        style={[styles.backdrop,{ backgroundColor: colors.backdrop, opacity: fade }]}
+        pointerEvents={visible ? 'auto' : 'none'}
+      >
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
       </Animated.View>
 

@@ -38,7 +38,7 @@ export default function TasksScreen() {
 
   const tasks = useMemo(() => state.tasks.filter(t => t.priority === tab), [state.tasks, tab]);
 
-  function add() {
+  function addTask() {
     const title = val.trim();
     if (!title) return;
     dispatch({ type: 'ADD_TASK', task: {

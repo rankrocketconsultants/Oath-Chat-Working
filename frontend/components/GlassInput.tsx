@@ -17,11 +17,7 @@ export default function GlassInput({ value, onChangeText, placeholder, onSubmit,
     <View
       style={[
         styles.wrap,
-        {
-          backgroundColor: colors.glass,
-          borderColor: colors.hairline,
-          borderRadius: layout.radius.xl
-        }
+        { backgroundColor: colors.glass, borderColor: colors.hairline, borderRadius: layout.radius.xl }
       ]}
     >
       <TextInput
@@ -55,13 +51,7 @@ export default function GlassInput({ value, onChangeText, placeholder, onSubmit,
 }
 
 const styles = StyleSheet.create({
-  wrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    paddingLeft: 14,
-    height: 52
-  },
+  wrap: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, paddingLeft: 14, height: 52 },
   input: { flex: 1, fontSize: 16 },
   mic: { marginRight: 6, paddingHorizontal: 12, paddingVertical: 9 }
 });

@@ -8,7 +8,7 @@ type Props = { value:string; onChangeText:(t:string)=>void; placeholder?:string;
 export default function GlassInput({ value, onChangeText, placeholder, onSubmit, onMicPress }: Props) {
   const { colors, layout } = useTheme();
   return (
-    <View style={[styles.wrap, { backgroundColor: colors.glass, borderColor: colors.hairline, borderRadius: layout.radius.xl }]}>
+    <View style={[styles.wrap,{ backgroundColor: colors.glass, borderColor: colors.hairline, borderRadius: layout.radius.xl }]}>
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -16,7 +16,7 @@ export default function GlassInput({ value, onChangeText, placeholder, onSubmit,
         placeholderTextColor={colors.textTertiary}
         returnKeyType="done"
         onSubmitEditing={onSubmit}
-        style={[styles.input, { color: colors.textPrimary }]}
+        style={[styles.input,{ color: colors.textPrimary }]}
       />
       <Pressable
         onPress={onMicPress}
@@ -28,7 +28,7 @@ export default function GlassInput({ value, onChangeText, placeholder, onSubmit,
             shadowColor: Platform.OS === 'ios' ? 'black' : undefined,
             shadowOpacity: Platform.OS === 'ios' ? 0.12 : 0,
             shadowRadius: Platform.OS === 'ios' ? 6 : 0,
-            shadowOffset: Platform.OS === 'ios' ? { width: 0, height: 2 } : { width: 0, height: 0 },
+            shadowOffset: Platform.OS === 'ios' ? { width:0, height:2 } : { width:0, height:0 },
             elevation: Platform.OS === 'android' ? 2 : 0
           }
         ]}

@@ -9,7 +9,6 @@ export default function RemindersScreen(){
   const { state, dispatch } = useApp();
   const seeded = useRef(false);
 
-  // Seed a sample reminder once if none exist, to showcase the screen
   useEffect(()=>{
     const hasReminder = state.tasks.some(t => t.type === 'reminder');
     if(state.loaded && !seeded.current && !hasReminder){
@@ -22,7 +21,6 @@ export default function RemindersScreen(){
     }
   }, [state.loaded]);
 
-  // Consider a "reminder" any item explicitly typed as such OR items without a datetime
   const reminders = useMemo(()=> state.tasks.filter(t => t.type === 'reminder' || !t.datetime), [state.tasks]);
 
   return (
@@ -30,19 +28,19 @@ export default function RemindersScreen(){
       <Text style={{ color: colors.textPrimary, fontSize:22, fontWeight:'700', marginBottom:8 }}>Reminders</Text>
       <FlatList
         data={reminders}
-        keyExtractor={(i)=>i.id}
-        ItemSeparatorComponent={()=> <View style={{ height:12 }} />}
-        renderItem={({item})=> (
+        keyExtractor={(i)=> i.id}
+        ItemSeparatorComponent={() => <View style={{ height:12 }} />}
+        renderItem={({ item }) => (
           <TaskCard
             title={item.title}
             subtitle={item.note}
-            timeLabel={ item.datetime ? new Date(item.datetime).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : undefined }
+            timeLabel={ item.datetime ? new Date(item.datetime).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }) : undefined }
             completed={item.completed}
-            onToggle={()=>dispatch({ type:'TOGGLE_TASK', id:item.id })}
-            onLongPress={()=>dispatch({ type:'DELETE_TASK', id:item.id })}
+            onToggle={() => dispatch({ type:'TOGGLE_TASK', id:item.id })}
+            onLongPress={() => dispatch({ type:'DELETE_TASK', id:item.id })}
           />
         )}
-        ListEmptyComponent={<View style={{ paddingTop:24 }}><Text style={{ color:colors.textTertiary }}>No reminders yet.</Text></View>}
+        ListEmptyComponent={<View style={{ paddingTop:24 }}><Text style={{ color: colors.textTertiary }}>No reminders yet.</Text></View>}
         contentContainerStyle={{ paddingBottom:24 }}
       />
     </View>

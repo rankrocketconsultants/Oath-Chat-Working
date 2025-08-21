@@ -3,11 +3,7 @@ import { Animated, Easing, Pressable, View, Text, StyleSheet, Platform } from 'r
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTheme } from '../theme/Theme';
 
-type Props = {
-  visible: boolean;
-  onClose: () => void;
-  onNavigate: (route: string) => void;
-};
+type Props = { visible: boolean; onClose: () => void; onNavigate: (route: string) => void; };
 
 export default function SideMenu({ visible, onClose, onNavigate }: Props) {
   const { colors, layout } = useTheme();
@@ -31,10 +27,7 @@ export default function SideMenu({ visible, onClose, onNavigate }: Props) {
   if (!visible && fade.__getValue() === 0) return null;
 
   const Item = ({ icon, label, route }: { icon: any; label: string; route: string }) => (
-    <Pressable
-      onPress={() => { onNavigate(route); }}
-      style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 14, opacity: pressed ? 0.8 : 1 }]}
-    >
+    <Pressable onPress={() => { onNavigate(route); }} style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', paddingVertical: 14, opacity: pressed ? 0.8 : 1 }]}>
       <Ionicons name={icon} size={20} color={colors.textPrimary} style={{ width: 26 }} />
       <Text style={{ color: colors.textPrimary, fontWeight: '600', marginLeft: 8 }}>{label}</Text>
     </Pressable>
@@ -76,8 +69,4 @@ export default function SideMenu({ visible, onClose, onNavigate }: Props) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  backdrop: { ...StyleSheet.absoluteFillObject },
-  panel: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 280 }
-});
+const styles = StyleSheet.create({ backdrop: { ...StyleSheet.absoluteFillObject }, panel: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 280 } });

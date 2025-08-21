@@ -2,6 +2,7 @@ export type Palette = {
   bg: string; surface: string; surfaceElevated: string; glass: string; hairline: string;
   textPrimary: string; textSecondary: string; textTertiary: string;
   accent: string; accentPressed: string; accentGlow: string; onAccent: string; pillBg: string;
+  backdrop: string; // NEW: dim layer behind side menu
 };
 
 export const Light: Palette = {
@@ -9,7 +10,8 @@ export const Light: Palette = {
   glass:'rgba(0,0,0,0.04)', hairline:'rgba(0,0,0,0.08)',
   textPrimary:'#111111', textSecondary:'#4B4F56', textTertiary:'#8B9096',
   accent:'#00C896', accentPressed:'#00B284', accentGlow:'rgba(0,200,150,0.10)',
-  onAccent:'#FFFFFF', pillBg:'rgba(0,200,150,0.18)'
+  onAccent:'#FFFFFF', pillBg:'rgba(0,200,150,0.18)',
+  backdrop:'rgba(0,0,0,0.35)'
 };
 
 export const Dark: Palette = {
@@ -17,7 +19,8 @@ export const Dark: Palette = {
   glass:'rgba(255,255,255,0.06)', hairline:'rgba(255,255,255,0.08)',
   textPrimary:'#ECEDEE', textSecondary:'#A6ACB0', textTertiary:'#777E83',
   accent:'#00C896', accentPressed:'#00B284', accentGlow:'rgba(0,200,150,0.14)',
-  onAccent:'#00150F', pillBg:'rgba(0,200,150,0.18)'
+  onAccent:'#00150F', pillBg:'rgba(0,200,150,0.18)',
+  backdrop:'rgba(0,0,0,0.45)'
 };
 
 export const Layout = {

@@ -43,11 +43,7 @@ export default function TaskCard({ title, subtitle, timeLabel, completed, onTogg
         />
         <View style={{ flex: 1 }}>
           <Text
-            style={[
-              styles.title,
-              { color: colors.textPrimary, fontSize: type.h2 },
-              completed && styles.strike
-            ]}
+            style={[styles.title, { color: colors.textPrimary, fontSize: type.h2 }, completed && styles.strike]}
             numberOfLines={2}
           >
             {title}

@@ -2,7 +2,7 @@ export type Palette = {
   bg: string; surface: string; surfaceElevated: string; glass: string; hairline: string;
   textPrimary: string; textSecondary: string; textTertiary: string;
   accent: string; accentPressed: string; accentGlow: string; onAccent: string; pillBg: string;
-  backdrop: string; // NEW: dim layer behind side menu
+  backdrop: string;
 };
 
 export const Light: Palette = {

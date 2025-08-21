@@ -22,9 +22,7 @@ export const Dark: Palette = {
 
 export const Layout = {
   radius: { sm: 10, md: 14, lg: 18, xl: 24, pill: 999 },
-  spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 28, xxxl: 32 },
-  // subtle elevation guidance used by components
-  shadow: { color: 'rgba(0,0,0,0.08)', offsetY: 2, blur: 16, elevation: 3 }
+  spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 28, xxxl: 32 }
 } as const;
 
 export const Type = { h1: 34, h2: 22, body: 16, sub: 14, tiny: 12 } as const;

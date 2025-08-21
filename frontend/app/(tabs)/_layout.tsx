@@ -10,7 +10,13 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textTertiary,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.hairline }
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.hairline,
+          borderTopWidth: 0.5,
+          height: 56
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' }
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Tasks', tabBarIcon: ({ color, size }) => <Ionicons name="list" size={size} color={color} /> }} />

@@ -1,0 +1,5 @@
+const fs=require('fs'),path=require('path'); const ROOT=path.resolve(__dirname,'..'); const exts=new Set(['.ts','.tsx','.js','.jsx']); let bad=[];
+(function walk(dir){ for(const n of fs.readdirSync(dir)){ const p=path.join(dir,n), rel=path.relative(ROOT,p).replace(/\\/g,'/'), s=fs.statSync(p);
+  if(s.isDirectory()){ if(!rel.startsWith('node_modules') && !rel.startsWith('.expo')) walk(p); }
+  else if(exts.has(path.extname(p))){ const src=fs.readFileSync(p,'utf8'); if(/from\s+['"]expo-symbols['"]/.test(src) || /from\s+['"]react-native-sfsymbols['"]/.test(src) || /from\s+['"]@expo\/vector-icons['"]/.test(src)) bad.push(rel); } } })(ROOT);
+if(bad.length){ console.error('❌ Banned imports detected:'); bad.forEach(f=>console.error(' -',f)); process.exit(1); } else { console.log('✅ No banned imports detected.'); }

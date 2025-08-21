@@ -63,7 +63,7 @@ export default function TasksScreen() {
         </Pressable>
       </View>
 
-      <GlassInput value={val} onChangeText={setVal} onSubmit={add} placeholder="What do you need to do?" onMicPress={() => {}} />
+      <GlassInput value={val} onChangeText={setVal} onSubmit={addTask} placeholder="What do you need to do?" onMicPress={() => {}} />
 
       <View style={{ height: 14 }} />
       <Segmented
